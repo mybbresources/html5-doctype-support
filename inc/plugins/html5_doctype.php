@@ -28,7 +28,7 @@ function html5_doctype_info()
             'website'       => 'http://www.webman.io',
             'author'        => 'Mark Topper',
             'authorsite'    => 'http://www.webman.io',
-            'version'       => '1.0',
+            'version'       => '1.1',
             'compatibility' => '1*',
         ];
 }
