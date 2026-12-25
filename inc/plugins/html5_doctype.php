@@ -3,7 +3,7 @@
 /**
  * HTML5 Doctype Plugin
  * Copyright 2016 Mark Topper, All Rights Reserved
- * Description: This plugin simple adds HTML5 support for the core MyBB system without changing in the core files.
+ * Description: This plugin simply adds HTML5 support for the core MyBB system without changing in the core files.
  * Version: 1.0.
  *
  * Author: Mark Topper
@@ -28,7 +28,7 @@ function html5_doctype_info()
             'website'       => 'http://www.webman.io',
             'author'        => 'Mark Topper',
             'authorsite'    => 'http://www.webman.io',
-            'version'       => '1.0',
+            'version'       => '1.1',
             'compatibility' => '1*',
         ];
 }
@@ -46,7 +46,8 @@ function html5_doctype_deactivate()
 // Functions
 function html5_doctype_tag(&$content)
 {
-    $content = str_replace('<html xml:lang="en" lang="en" xmlns="http://www.w3.org/1999/xhtml">', '<html>', $content);
+    // MyBB adds these attributes for every language; keep lang and dir for screen readers and right-to-left text.
+    $content = preg_replace('#<html xml:lang="[^"]*"( lang="[^"]*"(?: dir="rtl")?) xmlns="http://www\.w3\.org/1999/xhtml"#', '<html$1', $content, 1);
     $content = str_replace('<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">', '<!DOCTYPE html>', $content);
 
     return $content;

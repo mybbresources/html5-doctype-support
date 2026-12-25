@@ -22,14 +22,15 @@ And change the HTML tag from:
 ```   
 to:   
 ```
-<html>
+<html lang="en">
 ```
+Boards in other languages keep their own `lang` value, and right-to-left languages keep `dir="rtl"`.
 
 
 Can't I do that myself?
 ============================
 
-Actually you can, but not in the templates, cause this is some of the core functions in MyBB 1.6.x.
+Actually you can, but not in the templates, cause this is some of the core functions in MyBB.
 This plugin does it using hooks, which doesn't change any of the core codes for MyBB.
 
 If you wish to do it yourself you can follow [this guide](http://community.mybb.com/post-1058695.html).
